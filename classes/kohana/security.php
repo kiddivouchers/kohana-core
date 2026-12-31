@@ -48,7 +48,7 @@ class Kohana_Security {
 		if ($new === TRUE OR ! $token)
 		{
 			// Generate a new unique token
-			$token = sha1(uniqid(NULL, TRUE));
+			$token = \bin2hex(\random_bytes(20));
 
 			// Store the new token
 			$session->set(Security::$token_name, $token);
