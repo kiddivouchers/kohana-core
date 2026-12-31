@@ -71,7 +71,7 @@ class Kohana_Security {
 	 */
 	public static function check($token)
 	{
-		return Security::token() === $token;
+		return \hash_equals(Security::token(), $token);
 	}
 
 	/**
